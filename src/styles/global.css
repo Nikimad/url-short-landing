@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap');
+
+:root {
+    --gray-500: hsl(257, 7%, 63%);
+    --gray-900: hsl(255, 11%, 22%);
+    --blue-400: hsl(180, 66%, 49%);
+}
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+.container {
+    width: min(1110px, 100% - 32px);
+    margin: 0 auto;
+}
+
+.wrapper {
+    overflow: clip;
+}

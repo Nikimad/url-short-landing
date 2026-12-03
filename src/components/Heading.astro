@@ -1,0 +1,19 @@
+---
+const { as: Tag = "h2", size = "md" } = Astro.props;
+---
+
+<Tag class:list={["heading", `heading_${size}`]}>
+  <slot />
+</Tag>
+
+<style>
+  .heading {
+    color: var(--gray-900);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .heading_xl {
+    font-size: clamp(40px, 27.32px + 3.38vw, 76px);
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+const { as: Tag = 'button', class: className, ...props } = Astro.props;
+---
+<Tag class:list={['action', className]} {...props}><slot /></Tag>
+
+<style>
+    .action {
+        width: fit-content;
+        color: #fff;
+        background-color: var(--blue-400);
+        border-radius: 16rem;
+        font-size: 20px;
+        font-weight: 700;
+        transition: background-color 0.3s;
+        padding: 12px 40px;
+
+        &:hover {
+            background-color: hsl(from var(--blue-400) h s calc(l - 8));
+        }
+    }
+</style>

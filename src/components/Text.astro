@@ -1,0 +1,20 @@
+---
+const { size = "md", class: className, ...props } = Astro.props;
+---
+
+<p class:list={["text", `text_${size}`, className]} {...props}>
+  <slot />
+</p>
+
+<style>
+  .text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--gray-500);
+    margin: 0;
+  }
+
+  .text_lg {
+    font-size: clamp(18px, 16.59px + 0.38vw, 22px);
+  }
+</style>

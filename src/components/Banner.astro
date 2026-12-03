@@ -1,0 +1,96 @@
+---
+import Heading from "./Heading.astro";
+import Text from "./Text.astro";
+import Action from "./Action.astro";
+---
+
+  <section class="container root">
+    <div class="media">
+      <img src="/assets/hero.svg" class="img" />
+    </div>
+    <div class="content">
+      <div class="text">
+        <Heading as="h1" size="xl">
+          More than just shorter links
+        </Heading>
+        <Text class="text" size="lg">
+          Build your brand’s recognition and get detailed insights on how your
+          links are performing.
+        </Text>
+      </div>
+      <Action as="a" href="#shortener">
+        Get Started
+      </Action>
+    </div>
+  </section>
+
+<style>
+  .root {
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+  }
+
+  .media {
+    position: relative;
+    height: 90vw;
+    z-index: -1;
+  }
+
+  .img {
+    position: absolute;
+    width: 145%;
+    bottom: 0%;
+    right: -47%;
+  }
+
+  .content {
+    display: grid;
+    justify-items: center;
+    align-self: center;
+    gap: 30px;
+
+    background-color: rgba(255, 255, 255, 0.75);
+    border-radius: 16px;
+
+    text-align: center;
+    max-width: 600px;
+    margin: 32px 0;
+    padding: 10px;
+  }
+
+  .text {
+    display: grid;
+    gap: 15px;
+  }
+
+  @media (width >= 768px) {
+    .root {
+      display: grid;
+      grid-auto-flow: column;
+      padding: 90px 0;
+    }
+
+    .media {
+      grid-column-start: 2;
+      height: auto;
+    }
+
+    .img {
+      position: absolute;
+      width: auto;
+      bottom: -10%;
+      right: -113%;
+    }
+
+    .content {
+      align-items: start;
+      justify-items: initial;
+      text-align: left;
+    }
+
+    .text {
+      gap: 0;
+    }
+  }
+</style>
