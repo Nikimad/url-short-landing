@@ -1,0 +1,62 @@
+---
+import Heading from "./Heading.astro";
+import Text from "./Text.astro";
+import Feature from "./Feature.astro";
+
+import brandIcon from "../../public/assets/icons/icon-brand-recognition.svg";
+import recordsIcon from "../../public/assets/icons/icon-detailed-records.svg";
+import customizeIcon from "../../public/assets/icons/icon-fully-customizable.svg";
+
+const features = [
+  {
+    title: "Brand Recognition",
+    description:
+      "Boost your brand recognition with each click. Generic links don’t mean a thing. Branded links help instil confidence in your content.",
+    icon: brandIcon,
+  },
+  {
+    title: "Detailed Records",
+    description:
+      "Gain insights into who is clicking your links. Knowing when and where people engage with your content helps inform better decisions.",
+    icon: recordsIcon,
+  },
+  {
+    title: "Fully Customizable",
+    description:
+      "Improve brand awareness and content discoverability through customizable links, supercharging audience engagement.",
+    icon: customizeIcon,
+  },
+];
+---
+
+<section>
+  <div class="header">
+    <Heading as="h2" size="xl">Advanced Statistics</Heading>
+    <Text>Track how your links are performing across the web with our advanced statistics dashboard.</Text>
+  </div>
+  <ul class="list">
+    {features.map((feature) => (
+      <Feature {...feature} />
+    ))}
+  </ul>
+</section>
+
+<style>
+  .header {
+    display: grid;
+    gap: 20px;
+    text-align: center;
+    max-width: 525px;
+    margin-inline: auto;
+    margin-bottom: 100px;    
+  }
+
+  .list {
+    display: flex;
+    gap: 90px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+  }
+</style>

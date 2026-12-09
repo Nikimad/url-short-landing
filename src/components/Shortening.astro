@@ -1,0 +1,63 @@
+<template id="shortening-template">
+  <li class="shortening">
+    <a class="origin-link" target="_blank" rel="noopener noreferrer"></a>
+    <hr class="separator" />
+    <a class="shorten-link" target="_blank" rel="noopener noreferrer"></a>
+    <button class="accent-button button" type="button">
+      Copy
+    </button>
+  </li>
+</template>
+
+<style>
+  .shortening {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+    border-radius: 6px;
+    padding: 12px 24px;
+  }
+
+  .origin-link,
+  .shorten-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shorten-link {
+    color: var(--blue-400);
+  }
+
+  .separator {
+    background-color: var(--gray-400);
+    height: 1px;
+    border: 0;
+    width: 250%;
+    transform: translateX(-50%);
+    margin-block: 0 6px;
+  }
+
+  .button {
+    padding: 12px 32px;
+    border-radius: 6px;
+  }
+
+  @media (width >= 768px) {
+    .shortening {
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .separator {
+      display: none;
+    }
+
+    .shorten-link {
+      margin-left: auto;
+    }
+  }
+</style>

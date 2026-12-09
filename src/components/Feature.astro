@@ -1,0 +1,48 @@
+---
+import Heading from './Heading.astro';
+import Text from './Text.astro';
+
+const { title, description, icon } = Astro.props;
+---
+
+<li class="root">
+    <div class="bow">
+        <img src={icon.src} alt="" aria-hidden="true" />
+    </div>
+  <Heading as="h3" size="md">{title}</Heading>
+  <Text size="sm">{description}</Text>
+</li>
+
+<style>
+  .root {
+    position: relative;
+
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    text-align: center;
+
+    border-radius: 5px;
+    width: fit-content;
+    background-color: #fff;
+    max-width: 325px;
+    padding: 80px 30px 30px;
+  }
+
+  .bow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: grid;
+    place-content: center;
+    background-color: var(--gray-950);
+    border-radius: 100%;
+    width: 90px;
+    height: 90px;
+  }
+</style>

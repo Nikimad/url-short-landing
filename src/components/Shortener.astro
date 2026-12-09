@@ -1,0 +1,166 @@
+---
+import Shortening from "./Shortening.astro";
+---
+
+<section class="container">
+  <form class="shortener">
+    <div class="fields">
+      <input
+        class="input"
+        name="url"
+        type="text"
+        placeholder="Shorten a link here..."
+      />
+      <p class="shortener__error" aria-live="polite"></p>
+    </div>
+    <button class="accent-button button" type="submit">
+      Shorten It!
+    </button>
+  </form>
+  <ul class="shortenings" aria-relevant="additions" aria-live="polite">
+    <Shortening />
+  </ul>
+</section>
+
+<script>
+  import { createShortening } from "../utils/createShortening";
+  import { shortenUrl } from "../utils/shortenUrl";
+
+  const form = document.querySelector<HTMLFormElement>(".shortener")!;
+  const input = document.querySelector<HTMLInputElement>(".input")!;
+  const errorElement =
+    form.querySelector<HTMLParagraphElement>(".shortener__error")!;
+  const shorteningsList = document.querySelector(".shortenings")!;
+
+  input.addEventListener("input", () => {
+    errorElement.textContent = "";
+  });
+
+  form.addEventListener("submit", async (event: SubmitEvent) => {
+    event.preventDefault();
+    errorElement.textContent = "";
+
+    const formData = new FormData(form);
+    const url = formData.get("url")?.toString() || "";
+    const data = await shortenUrl(url);
+
+    if ("error" in data) {
+      errorElement.textContent = data.error;
+      return;
+    }
+
+    const shortening = createShortening(data);
+    shorteningsList.append(shortening);
+
+    form.reset();
+  });
+</script>
+
+<style>
+  .shortener {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background-color: var(--purple-950);
+    border-radius: 12px;
+    padding: 25px 30px;
+  }
+
+  .fields {
+    position: relative;
+    flex-grow: 1;
+    display: grid;
+  }
+
+  .input {
+    border: 3px solid transparent;
+    font-size: 16px;
+    border-radius: 6px;
+    padding: 12px 18px;
+
+    &::placeholder {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.5;
+    }
+  }
+
+  .fields:has(.shortener__error:not(:empty)) {
+    & .input {
+      border: 3px solid #ff6b6b;
+
+      &::placeholder {
+        color: #ff6b6b;
+      }
+    }
+  }
+
+  .shortener__error {
+    position: absolute;
+    bottom: -38px;
+    font-size: 12px;
+    color: #ff6b6b;
+  }
+
+  .button {
+    width: 100%;
+    border-radius: 6px;
+    padding: 16px;
+  }
+
+  @media (width >= 768px) {
+    .shortener {
+      flex-direction: row;
+      gap: 25px;
+      padding: 50px 65px 55px;
+    }
+
+    .input {
+      font-size: 20px;
+      padding: 20px 28px;
+
+      &::placeholder {
+        font-size: 20px;
+      }
+    }
+
+    .shortener__error {
+      font-size: 16px;
+      bottom: -50px;
+    }
+
+    .button {
+      font-size: 20px;
+      width: fit-content;
+      border-radius: 8px;
+      padding: 20px 44px;
+    }
+  }
+</style>
+
+<style>
+  .shortener__controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .shortener__input {
+    flex-grow: 1;
+    border: none;
+    border-radius: 18px;
+    padding: 25px;
+  }
+
+  .shortener__submit {
+    border-radius: 18px;
+    padding: 25px;
+  }
+
+  .shortenings {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+</style>
