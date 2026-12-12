@@ -1,9 +1,9 @@
 ---
-import Shortening from "./Shortening.astro";
+import Shortenings from "./Shortenings.astro";
 ---
 
 <section class="container">
-  <form class="shortener">
+  <form id="shortener" class="form">
     <div class="fields">
       <input
         class="input"
@@ -11,59 +11,45 @@ import Shortening from "./Shortening.astro";
         type="text"
         placeholder="Shorten a link here..."
       />
-      <p class="shortener__error" aria-live="polite"></p>
+      <p class="error" aria-live="polite"></p>
     </div>
-    <button class="accent-button button" type="submit">
+    <button class="cta button" type="submit">
       Shorten It!
     </button>
   </form>
-  <ul class="shortenings" aria-relevant="additions" aria-live="polite">
-    <Shortening />
-  </ul>
+  <Shortenings />
 </section>
 
 <script>
-  import { createShortening } from "../utils/createShortening";
-  import { shortenUrl } from "../utils/shortenUrl";
+  import { initShortener } from "../shortener/initShortener";
 
-  const form = document.querySelector<HTMLFormElement>(".shortener")!;
-  const input = document.querySelector<HTMLInputElement>(".input")!;
-  const errorElement =
-    form.querySelector<HTMLParagraphElement>(".shortener__error")!;
-  const shorteningsList = document.querySelector(".shortenings")!;
-
-  input.addEventListener("input", () => {
-    errorElement.textContent = "";
-  });
-
-  form.addEventListener("submit", async (event: SubmitEvent) => {
-    event.preventDefault();
-    errorElement.textContent = "";
-
-    const formData = new FormData(form);
-    const url = formData.get("url")?.toString() || "";
-    const data = await shortenUrl(url);
-
-    if ("error" in data) {
-      errorElement.textContent = data.error;
-      return;
-    }
-
-    const shortening = createShortening(data);
-    shorteningsList.append(shortening);
-
-    form.reset();
-  });
+  initShortener();
 </script>
 
 <style>
-  .shortener {
+  .form {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 40px;
+    background-image: url("/assets/bg/shorten-mobile.svg");
     background-color: var(--purple-950);
+    background-repeat: no-repeat;
+    background-position: top right;
     border-radius: 12px;
-    padding: 25px 30px;
+    padding: 25px;
+  }
+
+  .form::after {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    content: "";
+    height: 50%;
+    width: 100vw;
+    background-color: #fff;
+    z-index: -1;
   }
 
   .fields {
@@ -86,7 +72,7 @@ import Shortening from "./Shortening.astro";
     }
   }
 
-  .fields:has(.shortener__error:not(:empty)) {
+  .fields:has(.error:not(:empty)) {
     & .input {
       border: 3px solid #ff6b6b;
 
@@ -96,7 +82,7 @@ import Shortening from "./Shortening.astro";
     }
   }
 
-  .shortener__error {
+  .error {
     position: absolute;
     bottom: -38px;
     font-size: 12px;
@@ -106,14 +92,15 @@ import Shortening from "./Shortening.astro";
   .button {
     width: 100%;
     border-radius: 6px;
-    padding: 16px;
+    padding: 12px;
   }
 
   @media (width >= 768px) {
-    .shortener {
+    .form {
       flex-direction: row;
       gap: 25px;
-      padding: 50px 65px 55px;
+      background-image: url("/assets/bg/shorten-desktop.svg");
+      padding: 50px 65px;
     }
 
     .input {
@@ -125,7 +112,7 @@ import Shortening from "./Shortening.astro";
       }
     }
 
-    .shortener__error {
+    .error {
       font-size: 16px;
       bottom: -50px;
     }
