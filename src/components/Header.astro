@@ -1,27 +1,42 @@
----
-
----
-<header class="container">
-    <a href="#" class="logo"></a>
+<header class="container header">
+  <a href="#" class="logo"></a>
+  <button class="cta button" type="button" disabled>Loading...</button>
 </header>
 
 <style>
-    .logo {
-        position: relative;
-        display: block;
-        width: 125px;
-        height: 48px;
-    }
+  .header {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding-block: 40px;
+  }
 
-    .logo::before {
-        position: absolute;
-        inset: 0;
-        content: "";
-        display: block;
-        height: 100%;
-        background-image: url("/assets/logo.svg");
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-position: center;
+  .logo {
+    position: relative;
+    display: block;
+    width: 122px;
+    height: 33px;
+  }
+
+  .logo::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-image: url("/assets/logo.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .button {
+    border-radius: 8px;
+    padding: 4px 12px;
+  }
+
+  @media (width >= 768px) {
+    .header {
+      padding-block: 55px;
     }
+  }
 </style>
