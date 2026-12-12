@@ -3,7 +3,7 @@
     <a class="origin-link" target="_blank" rel="noopener noreferrer"></a>
     <hr class="separator" />
     <a class="shorten-link" target="_blank" rel="noopener noreferrer"></a>
-    <button class="accent-button button" type="button">
+    <button class="cta button" type="button">
       Copy
     </button>
   </li>
@@ -15,10 +15,11 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    font-size: 16px;
     background: #fff;
     border-radius: 6px;
-    padding: 12px 24px;
+    padding: 14px 16px;
   }
 
   .origin-link,
@@ -41,15 +42,17 @@
   }
 
   .button {
-    padding: 12px 32px;
+    padding: 8px 32px;
     border-radius: 6px;
   }
 
   @media (width >= 768px) {
     .shortening {
+      font-size: 20px;
       flex-direction: row;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
+      padding: 16px 32px;
     }
 
     .separator {
@@ -58,6 +61,10 @@
 
     .shorten-link {
       margin-left: auto;
+    }
+
+    .button {
+      padding: 8px 28px;
     }
   }
 </style>
