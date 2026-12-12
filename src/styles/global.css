@@ -16,8 +16,10 @@
 }
 
 body {
-    background-color: rgb(240, 241, 246);
     font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    line-height: 1.725;
+    background-color: rgb(240, 241, 246);
     overflow-x: hidden;
     margin: 0;
 }
@@ -27,7 +29,7 @@ a {
 }
 
 .container {
-    width: min(1110px, 100% - 32px);
+    width: min(1110px, 100% - 48px);
     margin: 0 auto;
 }
 
@@ -35,8 +37,9 @@ a {
     overflow: clip;
 }
 
-.accent-button {
-    font-size: 16px;
+.cta {
+    font-size: 20px;
+    line-height: initial;
     font-weight: 700;
     color: #fff;
     background-color: var(--blue-400);
@@ -50,7 +53,7 @@ a {
     }
 
     &:active,
-    &.accent-button_active {
+    &.cta_active {
         background-color: var(--purple-950);
         box-shadow: 0 0 0 1px white;
     }
