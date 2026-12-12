@@ -1,35 +1,47 @@
 ---
-import Heading from './Heading.astro';
-import Text from './Text.astro';
+const { title, description, icon, count } = Astro.props;
 
-const { title, description, icon } = Astro.props;
+const DEFAULT_SHIFT = 45;
+
+const shift = DEFAULT_SHIFT * count;
 ---
 
-<li class="root">
-    <div class="bow">
-        <img src={icon.src} alt="" aria-hidden="true" />
-    </div>
-  <Heading as="h3" size="md">{title}</Heading>
-  <Text size="sm">{description}</Text>
+<li class="root" style={`margin-top: ${shift}px`}>
+  <div class="bow">
+    <img src={icon.src} alt="" aria-hidden="true" />
+  </div>
+  <h3 class="heading">{title}</h3>
+  <p class="text">{description}</p>
 </li>
 
 <style>
   .root {
     position: relative;
 
-
     display: flex;
     flex-direction: column;
-    gap: 18px;
-
-    text-align: center;
+    gap: 10px;
 
     border-radius: 5px;
     width: fit-content;
     background-color: #fff;
-    max-width: 325px;
-    padding: 80px 30px 30px;
+    max-width: 350px;
+    padding: 75px 30px 30px;
   }
+
+  .heading,
+  .text {
+    text-align: center;
+    margin: 0;
+  }
+
+      .heading {
+      font-size: 22px;
+    }
+
+        .text {
+      font-size: 15px;
+    }
 
   .bow {
     position: absolute;
@@ -44,5 +56,28 @@ const { title, description, icon } = Astro.props;
     border-radius: 100%;
     width: 90px;
     height: 90px;
+  }
+
+  @media (width >= 768px) {
+    .root {
+      gap: 12px;
+      padding: 74px 30px 40px;
+    }
+
+    .heading,
+    .text {
+      text-align: left;
+    }
+
+    .bow {
+      left: 0;
+      transform: translate(35%, -50%);
+    }
+  }
+
+  @media (width <= 768px) {
+    .root {
+      margin-top: 0 !important;
+    }
   }
 </style>

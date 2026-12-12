@@ -1,11 +1,8 @@
 ---
-import Heading from "./Heading.astro";
-import Text from "./Text.astro";
-import Feature from "./Feature.astro";
-
 import brandIcon from "../../public/assets/icons/icon-brand-recognition.svg";
 import recordsIcon from "../../public/assets/icons/icon-detailed-records.svg";
 import customizeIcon from "../../public/assets/icons/icon-fully-customizable.svg";
+import Feature from "./Feature.astro";
 
 const features = [
   {
@@ -29,14 +26,17 @@ const features = [
 ];
 ---
 
-<section>
+<section class="container root">
   <div class="header">
-    <Heading as="h2" size="xl">Advanced Statistics</Heading>
-    <Text>Track how your links are performing across the web with our advanced statistics dashboard.</Text>
+    <h2 class="heading">Advanced Statistics</h2>
+    <p class="text">
+      Track how your links are performing across the web with our advanced
+      statistics dashboard.
+    </p>
   </div>
   <ul class="list">
-    {features.map((feature) => (
-      <Feature {...feature} />
+    {features.map((feature, i) => (
+      <Feature {...feature} count={i} />
     ))}
   </ul>
 </section>
@@ -44,19 +44,66 @@ const features = [
 <style>
   .header {
     display: grid;
-    gap: 20px;
     text-align: center;
     max-width: 525px;
     margin-inline: auto;
-    margin-bottom: 100px;    
+    margin-bottom: 74px;
+  }
+
+  .heading {
+    margin: 0;
+  }
+
+  .text {
+    font-size: 16px;
   }
 
   .list {
+    position: relative;
     display: flex;
-    gap: 90px;
+    gap: 105px;
     flex-wrap: wrap;
     justify-content: center;
     padding: 0;
     margin: 0;
+  }
+
+  .list::after {
+    position: absolute;
+    content: "";
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background-color: var(--blue-400);
+    z-index: -1;
+  }
+
+  @media (width >= 768px) {
+    .root {
+      padding: 90px 0;
+    }
+
+    .header {
+      gap: 10px;
+      margin-bottom: 100px;
+    }
+
+    .heading {
+      font-size: 40px;
+      letter-spacing: -1px;
+    }
+
+    .list {
+      flex-wrap: nowrap;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list::after {
+      top: 42%;
+      height: 8px;
+      width: 100%;
+    }
   }
 </style>
