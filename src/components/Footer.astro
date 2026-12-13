@@ -1,0 +1,105 @@
+---
+const LISTS = [
+  {
+    title: "Features",
+    links: ["Link Shortening", "Branded Links", "Analytics"],
+  },
+  { title: "Resources", links: ["Blog", "Developers", "Support"] },
+  { title: "Company", links: ["About", "Our Team", "Careers", "Contact"] },
+];
+---
+
+<footer class="root">
+  <div class="container content">
+    <a href="#" class="logo"></a>
+    <div class="lists">
+      {LISTS.map((list) => (
+        <div>
+          <h4 class="list-heading">{list.title}</h4>
+          <ul class="list">
+            {list.links.map((link) => (
+              <a class="link" href={`/${link}`}>
+                {link}
+              </a>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .root {
+    background-color: var(--gray-950);
+    padding: 55px 0;
+  }
+
+  .content {
+    display: grid;
+    justify-items: center;
+    gap: 48px;
+  }
+
+  .lists {
+    display: grid;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .list-heading {
+    color: #fff;
+    margin-top: 0;
+  }
+
+  .list {
+    display: grid;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .logo {
+    position: relative;
+    display: block;
+    width: 122px;
+    height: 33px;
+  }
+
+  .logo::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background-image: url("/assets/logo.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: invert(1) brightness(10);
+  }
+
+  .list-heading {
+    font-size: 16px;
+  }
+
+  .link {
+    font-size: 14px;
+  }
+
+  @media (width >= 768px) {
+    .root {
+      padding: 70px 0;
+    }
+
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .lists {
+      text-align: left;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 80px;
+    }
+  }
+</style>
