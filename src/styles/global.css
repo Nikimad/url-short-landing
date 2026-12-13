@@ -19,13 +19,19 @@ body {
     font-family: "Poppins", sans-serif;
     font-size: 18px;
     line-height: 1.725;
+    color: var(--gray-500);
     background-color: rgb(240, 241, 246);
     overflow-x: hidden;
     margin: 0;
 }
 
 a {
+    color: inherit;
     text-decoration: none;
+}
+
+.heading {
+    color: var(--gray-950);
 }
 
 .container {
