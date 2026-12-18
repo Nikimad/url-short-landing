@@ -4,7 +4,7 @@ import recordsIcon from "../../public/assets/icons/icon-detailed-records.svg";
 import customizeIcon from "../../public/assets/icons/icon-fully-customizable.svg";
 import Feature from "./Feature.astro";
 
-const features = [
+const FEATURES = [
   {
     title: "Brand Recognition",
     description:
@@ -35,7 +35,7 @@ const features = [
     </p>
   </div>
   <ul class="list">
-    {features.map((feature, i) => (
+    {FEATURES.map((feature, i) => (
       <Feature {...feature} count={i} />
     ))}
   </ul>
@@ -54,10 +54,6 @@ const features = [
     margin-bottom: 74px;
   }
 
-  .heading {
-    margin: 0;
-  }
-
   .text {
     font-size: 16px;
   }
@@ -68,8 +64,6 @@ const features = [
     gap: 105px;
     flex-wrap: wrap;
     justify-content: center;
-    padding: 0;
-    margin: 0;
   }
 
   .list::after {

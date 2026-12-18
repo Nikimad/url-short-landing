@@ -6,6 +6,8 @@ const shortenerFormError =
   shortenerForm.querySelector<HTMLParagraphElement>(".error")!;
 const shortenerFormInput =
   shortenerForm.querySelector<HTMLInputElement>(".input")!;
+const shortenerSubmitBtn =
+  shortenerForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 const shorteningsList =
   document.querySelector<HTMLUListElement>("#shortenings")!;
 
@@ -16,17 +18,27 @@ export function initShortener() {
 
     const formData = new FormData(e.target as HTMLFormElement);
     const url = formData.get("url")?.toString() || "";
-    const data = await shortenUrl(url);
 
-    if ("error" in data) {
-      shortenerFormError.textContent = data.error;
-      return;
+    shortenerSubmitBtn.disabled = true;
+    shortenerSubmitBtn.classList.add("is-loading");
+
+    try {
+      const data = await shortenUrl(url);
+
+      if ("error" in data) {
+        shortenerFormError.textContent = data.error;
+        return;
+      }
+
+      const shortening = createShortening(data);
+      shorteningsList.append(shortening);
+      shortenerForm.reset();
+    } catch {
+      shortenerFormError.textContent = "Something went wrong. Please try again.";
+    } finally {
+      shortenerSubmitBtn.disabled = false;
+      shortenerSubmitBtn.classList.remove("is-loading");
     }
-
-    const shortening = createShortening(data);
-    shorteningsList.append(shortening);
-
-    shortenerForm.reset();
   });
 
   shortenerFormInput.addEventListener("input", () => {

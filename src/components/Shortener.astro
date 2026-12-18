@@ -90,9 +90,34 @@ import Shortenings from "./Shortenings.astro";
   }
 
   .button {
+    position: relative;
     width: 100%;
     border-radius: 6px;
     padding: 12px;
+  }
+
+  .button.is-loading {
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .button.is-loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   @media (width >= 768px) {
@@ -123,31 +148,5 @@ import Shortenings from "./Shortenings.astro";
       border-radius: 8px;
       padding: 20px 44px;
     }
-  }
-</style>
-
-<style>
-  .shortener__controls {
-    display: flex;
-    gap: 8px;
-  }
-
-  .shortener__input {
-    flex-grow: 1;
-    border: none;
-    border-radius: 18px;
-    padding: 25px;
-  }
-
-  .shortener__submit {
-    border-radius: 18px;
-    padding: 25px;
-  }
-
-  .shortenings {
-    display: grid;
-    gap: 12px;
-    padding: 0;
-    list-style: none;
   }
 </style>

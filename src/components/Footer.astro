@@ -1,4 +1,6 @@
 ---
+import FooterNav from "./FooterNav.astro";
+
 const LISTS = [
   {
     title: "Features",
@@ -13,18 +15,7 @@ const LISTS = [
   <div class="container content">
     <a href="#" class="logo"></a>
     <div class="lists">
-      {LISTS.map((list) => (
-        <div>
-          <h4 class="list-heading">{list.title}</h4>
-          <ul class="list">
-            {list.links.map((link) => (
-              <a class="link" href={`/${link}`}>
-                {link}
-              </a>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {LISTS.map((list) => <FooterNav {...list} />)}
     </div>
   </div>
 </footer>
@@ -47,18 +38,6 @@ const LISTS = [
     text-align: center;
   }
 
-  .list-heading {
-    color: #fff;
-    margin-top: 0;
-  }
-
-  .list {
-    display: grid;
-    gap: 6px;
-    padding: 0;
-    margin: 0;
-  }
-
   .logo {
     position: relative;
     display: block;
@@ -74,14 +53,6 @@ const LISTS = [
     background-repeat: no-repeat;
     background-size: cover;
     filter: invert(1) brightness(10);
-  }
-
-  .list-heading {
-    font-size: 16px;
-  }
-
-  .link {
-    font-size: 14px;
   }
 
   @media (width >= 768px) {
